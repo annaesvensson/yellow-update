@@ -1,4 +1,4 @@
-# Update 1.0.6
+# Update 1.0.7
 
 Håll dina tillägg uppdaterade. Utvecklad av Anna Svensson.
 
