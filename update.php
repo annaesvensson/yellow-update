@@ -643,7 +643,7 @@ class YellowUpdate {
         $settingsInstalled["Yellow"]["version"] = YellowCore::RELEASE;
         $settingsInstalled["Yellow"]["description"] = "Yellow is for people who make small websites.";
         $settingsInstalled["Yellow"]["developer"] = "various contributors";
-        $settingsInstalled["Yellow"]["documentationUrl"] = "https://mayberg.se/yellow";
+        $settingsInstalled["Yellow"]["documentationUrl"] = "https://github.com/annaesvensson/yellow";
         foreach ($extensions as $extension) {
             $found = false;
             if (strtoloweru($extension)=="yellow") $extension = "Yellow";
