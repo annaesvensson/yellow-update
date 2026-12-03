@@ -2,7 +2,7 @@
 // Update extension, https://github.com/annaesvensson/yellow-update
 
 class YellowUpdate {
-    const VERSION = "1.0.7";
+    const VERSION = "1.0.8";
     const PRIORITY = "2";
     public $yellow;                 // access to API
     public $extensions;             // number of extensions
@@ -82,7 +82,7 @@ class YellowUpdate {
             }
             if ($statusCode>=400) echo "ERROR checking extensions: ".$this->yellow->page->errorMessage."\n";
         } else {
-            echo "Datenstrom Yellow ".YellowCore::RELEASE."\n";
+            echo "Yellow ".YellowCore::RELEASE."\n";
             list($statusCode, $settingsInstalled) = $this->getExtensionSettings(true);
             foreach ($settingsInstalled as $key=>$value) {
                 echo ucfirst($key)." ".$value->get("version")."\n";
@@ -354,7 +354,7 @@ class YellowUpdate {
                     $this->yellow->toolbox->log("error", "Can't write file '$fileName'!");
                 } else {
                     list($name, $version, $os) = $this->yellow->toolbox->detectServerInformation();
-                    $product = "Datenstrom Yellow ".YellowCore::RELEASE;
+                    $product = "Yellow ".YellowCore::RELEASE;
                     $this->yellow->toolbox->log("info", "Update $product, PHP ".PHP_VERSION.", $name $version, $os");
                 }
             }
@@ -639,13 +639,14 @@ class YellowUpdate {
     public function getExtensionAboutInformation($extensions) {
         $settings = array();
         list($statusCode, $settingsInstalled) = $this->getExtensionSettings(true);
-        $settingsInstalled["Datenstrom Yellow"] = new YellowArray();
-        $settingsInstalled["Datenstrom Yellow"]["version"] = YellowCore::RELEASE;
-        $settingsInstalled["Datenstrom Yellow"]["description"] = "Datenstrom Yellow is for people who make small websites.";
-        $settingsInstalled["Datenstrom Yellow"]["documentationUrl"] = "https://datenstrom.se/yellow/";
+        $settingsInstalled["Yellow"] = new YellowArray();
+        $settingsInstalled["Yellow"]["version"] = YellowCore::RELEASE;
+        $settingsInstalled["Yellow"]["description"] = "Yellow is for people who make small websites.";
+        $settingsInstalled["Yellow"]["developer"] = "various contributors";
+        $settingsInstalled["Yellow"]["documentationUrl"] = "https://mayberg.se/yellow";
         foreach ($extensions as $extension) {
             $found = false;
-            if (strtoloweru($extension)=="yellow") $extension = "Datenstrom Yellow";
+            if (strtoloweru($extension)=="yellow") $extension = "Yellow";
             foreach ($settingsInstalled as $key=>$value) {
                 if (strtoloweru($key)==strtoloweru($extension)) {
                     $settings[$key] = $settingsInstalled[$key];

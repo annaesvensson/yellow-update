@@ -1,4 +1,4 @@
-# Update 1.0.7
+# Update 1.0.8
 
 Erweiterungen auf dem neusten Stand halten. Entwickelt von Anna Svensson.
 

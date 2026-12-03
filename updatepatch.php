@@ -2,7 +2,7 @@
 // Update extension, https://github.com/annaesvensson/yellow-update
 
 class YellowUpdatePatch {
-    const VERSION = "1.0.2";
+    const VERSION = "1.0.3";
     public $yellow;                 // access to API
     
     // Handle initialisation
@@ -13,20 +13,20 @@ class YellowUpdatePatch {
     // Handle update
     public function onUpdate($action) {
         if ($action=="patch") {
-            $this->checkDatenstromYellow0815();
-            $this->checkDatenstromYellow0816();
-            $this->checkDatenstromYellow0817();
-            $this->checkDatenstromYellow0818();
-            $this->checkDatenstromYellow0819();
-            $this->checkDatenstromYellow0820();
-            $this->checkDatenstromYellow0821();
-            $this->checkDatenstromYellow0822();
-            $this->checkDatenstromYellow09();
+            $this->checkYellow0815();
+            $this->checkYellow0816();
+            $this->checkYellow0817();
+            $this->checkYellow0818();
+            $this->checkYellow0819();
+            $this->checkYellow0820();
+            $this->checkYellow0821();
+            $this->checkYellow0822();
+            $this->checkYellow09();
         }
     }
     
-    // Check patches for Datenstrom Yellow 0.8.15
-    public function checkDatenstromYellow0815() {
+    // Check patches for Yellow 0.8.15
+    public function checkYellow0815() {
         $patch = false;
         if (is_dir("system/settings/")) {
             $fileNameSource = "system/settings/system.ini";
@@ -87,11 +87,11 @@ class YellowUpdatePatch {
             }
             if ($fileData!=$fileDataNew) $patch = true;
         }
-        if ($patch) $this->yellow->toolbox->log("info", "Apply patches for Datenstrom Yellow 0.8.15");
+        if ($patch) $this->yellow->toolbox->log("info", "Apply patches for Yellow 0.8.15");
     }
         
-    // Check patches for Datenstrom Yellow 0.8.16
-    public function checkDatenstromYellow0816() {
+    // Check patches for Yellow 0.8.16
+    public function checkYellow0816() {
         $patch = false;
         $fileName = $this->yellow->system->get("coreExtensionDirectory").$this->yellow->system->get("coreSystemFile");
         if ($this->yellow->system->isExisting("coreServerTimezone")) {
@@ -110,11 +110,11 @@ class YellowUpdatePatch {
             }
             $patch = true;
         }
-        if ($patch) $this->yellow->toolbox->log("info", "Apply patches for Datenstrom Yellow 0.8.16");
+        if ($patch) $this->yellow->toolbox->log("info", "Apply patches for Yellow 0.8.16");
     }
 
-    // Check patches for Datenstrom Yellow 0.8.17
-    public function checkDatenstromYellow0817() {
+    // Check patches for Yellow 0.8.17
+    public function checkYellow0817() {
         $patch = false;
         $fileName = $this->yellow->system->get("coreExtensionDirectory").$this->yellow->system->get("coreSystemFile");
         if ($this->yellow->system->get("galleryStyle")=="photoswipe") {
@@ -143,11 +143,11 @@ class YellowUpdatePatch {
             }
             $patch = true;
         }
-        if ($patch) $this->yellow->toolbox->log("info", "Apply patches for Datenstrom Yellow 0.8.17");
+        if ($patch) $this->yellow->toolbox->log("info", "Apply patches for Yellow 0.8.17");
     }
 
-    // Check patches for Datenstrom Yellow 0.8.18
-    public function checkDatenstromYellow0818() {
+    // Check patches for Yellow 0.8.18
+    public function checkYellow0818() {
         $patch = false;
         if ($this->yellow->system->isExisting("blogPagesMax") || $this->yellow->system->isExisting("wikiPagesMax")) {
             $path = $this->yellow->system->get("coreContentDirectory");
@@ -172,11 +172,11 @@ class YellowUpdatePatch {
                 if ($fileData!=$fileDataNew) $patch = true;
             }
         }
-        if ($patch) $this->yellow->toolbox->log("info", "Apply patches for Datenstrom Yellow 0.8.18");
+        if ($patch) $this->yellow->toolbox->log("info", "Apply patches for Yellow 0.8.18");
     }
 
-    // Check patches for Datenstrom Yellow 0.8.19
-    public function checkDatenstromYellow0819() {
+    // Check patches for Yellow 0.8.19
+    public function checkYellow0819() {
         $patch = false;
         $fileNameSource = $this->yellow->system->get("coreExtensionDirectory")."yellow.log";
         $fileNameDestination = $this->yellow->system->get("coreExtensionDirectory").$this->yellow->system->get("coreWebsiteFile");
@@ -190,11 +190,11 @@ class YellowUpdatePatch {
             }
             $patch = true;
         }
-        if ($patch) $this->yellow->toolbox->log("info", "Apply patches for Datenstrom Yellow 0.8.19");
+        if ($patch) $this->yellow->toolbox->log("info", "Apply patches for Yellow 0.8.19");
     }
     
-    // Check patches for Datenstrom Yellow 0.8.20
-    public function checkDatenstromYellow0820() {
+    // Check patches for Yellow 0.8.20
+    public function checkYellow0820() {
         $patch = false;
         if ($this->yellow->system->isExisting("galleryStyle") || $this->yellow->system->isExisting("sliderStyle")) {
             $path = $this->yellow->system->get("coreContentDirectory");
@@ -210,11 +210,11 @@ class YellowUpdatePatch {
                 if ($fileData!=$fileDataNew) $patch = true;
             }
         }
-        if ($patch) $this->yellow->toolbox->log("info", "Apply patches for Datenstrom Yellow 0.8.20");
+        if ($patch) $this->yellow->toolbox->log("info", "Apply patches for Yellow 0.8.20");
     }
     
-    // Check patches for Datenstrom Yellow 0.8.21
-    public function checkDatenstromYellow0821() {
+    // Check patches for Yellow 0.8.21
+    public function checkYellow0821() {
         $patch = false;
         $fileName = $this->yellow->system->get("coreExtensionDirectory").$this->yellow->system->get("coreSystemFile");
         if ($this->yellow->system->isExisting("coreStaticUrl")) {
@@ -244,11 +244,11 @@ class YellowUpdatePatch {
             }
             if ($fileData!=$fileDataNew) $patch = true;
         }
-        if ($patch) $this->yellow->toolbox->log("info", "Apply patches for Datenstrom Yellow 0.8.21");
+        if ($patch) $this->yellow->toolbox->log("info", "Apply patches for Yellow 0.8.21");
     }
     
-    // Check patches for Datenstrom Yellow 0.8.22
-    public function checkDatenstromYellow0822() {
+    // Check patches for Yellow 0.8.22
+    public function checkYellow0822() {
         $patch = false;
         $path = $this->yellow->system->get("coreLayoutDirectory");
         foreach ($this->yellow->toolbox->getDirectoryEntriesRecursive($path, "/^.*\.html$/", true, false) as $entry) {
@@ -261,11 +261,11 @@ class YellowUpdatePatch {
             }
             if ($fileData!=$fileDataNew) $patch = true;
         }
-        if ($patch) $this->yellow->toolbox->log("info", "Apply patches for Datenstrom Yellow 0.8.22");
+        if ($patch) $this->yellow->toolbox->log("info", "Apply patches for Yellow 0.8.22");
     }
 
-    // Check patches for Datenstrom Yellow 0.9
-    public function checkDatenstromYellow09() {
+    // Check patches for Yellow 0.9
+    public function checkYellow09() {
         $patch = false;
         if (is_file("system/extensions/core.php") && is_file("system/workers/core.php")) {
             $fileNameObsolete = "system/extensions/core.php";
@@ -353,6 +353,6 @@ class YellowUpdatePatch {
             }
             $patch = true;
         }
-        if ($patch) $this->yellow->toolbox->log("info", "Apply patches for Datenstrom Yellow 0.9");
+        if ($patch) $this->yellow->toolbox->log("info", "Apply patches for Yellow 0.9");
     }
 }

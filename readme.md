@@ -1,4 +1,4 @@
-# Update 1.0.7
+# Update 1.0.8
 
 Keep your extensions up to date. Developed by Anna Svensson.
 
