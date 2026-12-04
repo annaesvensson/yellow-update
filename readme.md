@@ -8,7 +8,7 @@ Keep your extensions up to date. Developed by Anna Svensson.
 
 You can download extensions as ZIP files and copy them into your `system/extensions` folder. Do not unzip ZIP files, leave them unchanged. Open your website in a web browser and click "Reload". You can also install extensions at the [command line](https://github.com/annaesvensson/yellow-core). Open a terminal window. Go to your installation folder, where the file `yellow.php` is. Type `php yellow.php install` followed by more arguments.
 
-There are [extensions on the official website](https://datenstrom.se/yellow/extensions/), these are maintained and always kept up to date. There are also experimental extensions on [Codeberg](https://codeberg.org/explore/repos?q=datenstrom-yellow&topic=true&sort=moststars), [GitHub](https://github.com/topics/datenstrom-yellow) and other Git hosting platforms. You can decide whether or not to use experimental extensions on your website. Keep in mind that only extensions available on the official website will be included in the update mechanism.
+There are [maintained extensions](https://github.com/annaesvensson?tab=repositories&sort=name), these are always kept up to date. There are also experimental extensions on [Codeberg](https://codeberg.org/explore/repos?q=yellow-cms&topic=true&sort=moststars), [GitHub](https://github.com/topics/yellow-cms) and other Git hosting platforms. You can decide whether or not to use experimental extensions on your website. Keep in mind that you have to update experimental extensions manually.
 
 ## How to update extensions
 
@@ -75,5 +75,3 @@ The following files are part of the update mechanism:
 ## Acknowledgements
 
 This extension uses [curl](https://github.com/curl/curl) by Daniel Stenberg. Thank you for the useful library.
-
-Do you have questions? [Get help](https://datenstrom.se/yellow/help/).

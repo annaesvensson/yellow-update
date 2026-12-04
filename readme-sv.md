@@ -8,7 +8,7 @@ Håll dina tillägg uppdaterade. Utvecklad av Anna Svensson.
 
 Du kan ladda ner tillägg som ZIP-filer och kopiera dem till din `system/extensions` mapp. Packa inte upp ZIP-filer, lämna dem oförändrade. Öppna din webbplats i en webbläsare och klicka på "Ladda om". Du kan också installera tillägg på [kommandoraden](https://github.com/annaesvensson/yellow-core/tree/main/readme-sv.md). Öppna ett terminalfönster. Gå till installationsmappen där filen `yellow.php` finns. Skriv `php yellow.php install` följt av fler argument.
 
-Det finns [tillägg på officiella webbplatsen](https://datenstrom.se/sv/yellow/extensions/), som underhålls och alltid hålls uppdaterade. Det finns även experimentella tillägg på [Codeberg](https://codeberg.org/explore/repos?q=datenstrom-yellow&topic=true&sort=moststars), [GitHub](https://github.com/topics/datenstrom-yellow) och andra Git-hostingplattformar. Du kan själv bestämma om du vill använda experimentella tillägg på din webbplats eller inte. Tänk på att endast tillägg som är tillgängliga på den officiella webbplatsen kommer att ingå i uppdateringsmekanismen.
+Det finns [underhållna tillägg](https://datenstrom.se/sv/yellow/extensions/), som alltid hålls uppdaterade. Det finns även experimentella tillägg på [Codeberg](https://codeberg.org/explore/repos?q=yellow-cms&topic=true&sort=moststars), [GitHub](https://github.com/topics/yellow-cms) och andra Git-hostingplattformar. Du kan själv bestämma om du vill använda experimentella tillägg på din webbplats eller inte. Tänk på att man måste uppdatera experimentella tillägg manuellt. 
 
 ## Hur man uppdaterar tillägg
 
@@ -75,5 +75,3 @@ Följande filer är del av uppdateringsmekanismen:
 ## Tack
 
 Detta tillägg använder [curl](https://github.com/curl/curl) av Daniel Stenberg. Tack för det användbara biblioteket.
-
-Har du några frågor? [Få hjälp](https://datenstrom.se/sv/yellow/help/).
