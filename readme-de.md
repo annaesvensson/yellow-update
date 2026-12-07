@@ -1,6 +1,6 @@
 # Update 1.0.8
 
-Installiere und aktualisiere Erweiterungen. Erweiterung für Yellow. Entwickelt von Anna Svensson.
+Erweiterungen installieren und aktualisieren. Erweiterung für Yellow. Entwickelt von Anna Svensson.
 
 <p align="center"><img src="screenshot.png" alt="Bildschirmfoto" /></p>
 
