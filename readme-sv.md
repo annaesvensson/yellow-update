@@ -28,6 +28,18 @@ Om filer raderas kan du hitta dem i `system/trash` mappen.
 
 Du kan visa den aktuella versionen av din webbplats i en [webbläsare](https://github.com/annaesvensson/yellow-edit/tree/main/readme-sv.md). Logga in med ditt användarkonto. Gå till inställningarna. Du kan visa de installerade tilläggen på [kommandoraden](https://github.com/annaesvensson/yellow-core/tree/main/readme-sv.md#hur-man-använder-kommandoraden). Öppna ett terminalfönster. Gå till installationsmappen där filen `yellow.php` finns. Skriv `php yellow.php about`. Du kan valfritt lägga till namnet på ett tillägg.
 
+<a id="loggfil"></a>Loggfilen visar en översikt över vad som händer på webbplatsen. Här är ett exempel:
+
+```
+2026-09-28 14:13:07 info Install Yellow 1.0, PHP 8.4.26, Apache 2.4.68, Linux
+2026-09-28 14:13:07 info Install extension 'Core 1.0.1'
+2026-09-28 14:13:07 info Install extension 'Edit 1.0.2'
+2026-09-28 14:13:07 info Install extension 'Markdown 1.0.2'
+2026-09-28 14:13:07 info Install extension 'English 1.0.2'
+2026-09-28 14:13:07 info Install extension 'German 1.0.2'
+2026-09-28 14:13:07 info Install extension 'Swedish 1.0.2'
+```
+
 ## Exempel
 
 Installera tillägg på kommandoraden:

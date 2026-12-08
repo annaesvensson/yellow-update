@@ -28,6 +28,18 @@ Falls Dateien gelöscht werden, kannst du sie im `system/trash`-Verzeichnis wied
 
 Du kannst die aktuelle Version deiner Webseite im [Webbrowser](https://github.com/annaesvensson/yellow-edit/tree/main/readme-de.md) anzeigen. Melde dich mit deinem Benutzerkonto an. Gehe in die Einstellungen. Du kannst die installierten Erweiterungen in der [Befehlszeile](https://github.com/annaesvensson/yellow-core/tree/main/readme-de.md#wie-man-die-befehlszeile-benutzt) anzeigen. Öffne ein Terminalfenster. Gehe ins Installations-Verzeichnis, dort wo sich die Datei `yellow.php` befindet. Gib ein `php yellow.php about`. Du kannst wahlweise den Namen einer Erweiterung angeben.
 
+<a id="logdatei"></a>Die Logdatei gibt einen Überblick über das was auf der Webseite passiert. Hier ist ein Beispiel:
+
+```
+2026-09-28 14:13:07 info Install Yellow 1.0, PHP 8.4.26, Apache 2.4.68, Linux
+2026-09-28 14:13:07 info Install extension 'Core 1.0.1'
+2026-09-28 14:13:07 info Install extension 'Edit 1.0.2'
+2026-09-28 14:13:07 info Install extension 'Markdown 1.0.2'
+2026-09-28 14:13:07 info Install extension 'English 1.0.2'
+2026-09-28 14:13:07 info Install extension 'German 1.0.2'
+2026-09-28 14:13:07 info Install extension 'Swedish 1.0.2'
+```
+
 ## Beispiele
 
 Erweiterungen in der Befehlszeile installieren:
