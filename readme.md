@@ -28,7 +28,7 @@ If files are deleted you can find them in the `system/trash` folder.
 
 You can show the current version of your website in a [web browser](https://github.com/annaesvensson/yellow-edit). Log in with your user account. Go to the settings. You can show the installed extensions at the [command line](https://github.com/annaesvensson/yellow-core#how-to-use-the-command-line). Open a terminal window. Go to your installation folder, where the file `yellow.php` is. Type `php yellow.php about`. You can optionally add the name of an extension.
 
-<a id="log-file"></a>The log file shows an overview of what is happening on the website. Here's an example:
+<a id="log-file"></a>The log file shows an overview of what is happening on the website:
 
 ```
 2026-09-28 14:13:07 info Install Yellow 1.0, PHP 8.4.26, Apache 2.4.68, Linux
