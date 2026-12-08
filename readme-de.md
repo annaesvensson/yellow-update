@@ -79,7 +79,14 @@ Die folgenden Einstellungen können in der Datei `system/extensions/yellow-syste
 `UpdateEventDaily` = Zeitpunkt des nächsten täglichen Ereignisses  
 `UpdateTrashTimeout` = Speicherung von gelöschten Dateien in Sekunden  
 
-Die folgenden Einstellungen sind Teil des Aktualisieriungsmechanismus:
+Die folgenden Dateien sind wichtig für die Funktionsweise der Webseite:
+
+`system/extensions/yellow-system.ini` = Datei mit Systemeinstellungen  
+`system/extensions/yellow-language.ini` = Datei mit Spracheinstellungen  
+`system/extensions/yellow-user.ini` = Datei mit Benutzereinstellungen  
+`system/extensions/yellow-website.log` = Logdatei der Webseite  
+
+Die folgenden Dateien sind Teil des Aktualisieriungsmechanismus:
 
 `system/extensions/yellow-update-installed.ini` = Datei mit Aktualisierungseinstellungen für installierte Erweiterungen  
 `system/extensions/yellow-update-maintained.ini` = Datei mit Aktualisierungseinstellungen für gepflegte Erweiterungen  

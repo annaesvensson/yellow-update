@@ -79,6 +79,13 @@ Följande inställningar kan konfigureras i filen `system/extensions/yellow-syst
 `UpdateEventDaily` = tid för nästa dagliga händelse  
 `UpdateTrashTimeout` = lagring av raderade filer i sekunder  
 
+Följande filer är viktiga för webbplatsens funktion:
+
+`system/extensions/yellow-system.ini` = fil med systeminställningar  
+`system/extensions/yellow-language.ini` = fil med språkinställningar  
+`system/extensions/yellow-user.ini` = fil med användarinställningar  
+`system/extensions/yellow-website.log` = webbplatsens loggfil  
+
 Följande filer är del av uppdateringsmekanismen:
 
 `system/extensions/yellow-update-installed.ini` = fil med uppdateringsinställningar för installerade tillägg  

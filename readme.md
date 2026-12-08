@@ -79,6 +79,13 @@ The following settings can be configured in file `system/extensions/yellow-syste
 `UpdateEventDaily` = time of next daily event  
 `UpdateTrashTimeout` = storage of deleted files in seconds  
 
+The following files are important for the functionality of the website:
+
+`system/extensions/yellow-system.ini` = file with system settings  
+`system/extensions/yellow-language.ini` = file with language settings  
+`system/extensions/yellow-user.ini` = file with user settings  
+`system/extensions/yellow-website.log` = log file of the website  
+
 The following files are part of the update mechanism:
 
 `system/extensions/yellow-update-installed.ini` = file with update settings for installed extensions  
