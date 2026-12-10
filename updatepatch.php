@@ -2,7 +2,7 @@
 // Update extension, https://github.com/annaesvensson/yellow-update
 
 class YellowUpdatePatch {
-    const VERSION = "1.0.3";
+    const VERSION = "1.0.4";
     public $yellow;                 // access to API
     
     // Handle initialisation
@@ -13,255 +13,9 @@ class YellowUpdatePatch {
     // Handle update
     public function onUpdate($action) {
         if ($action=="patch") {
-            $this->checkYellow0815();
-            $this->checkYellow0816();
-            $this->checkYellow0817();
-            $this->checkYellow0818();
-            $this->checkYellow0819();
-            $this->checkYellow0820();
-            $this->checkYellow0821();
-            $this->checkYellow0822();
             $this->checkYellow09();
+            $this->checkYellow10();
         }
-    }
-    
-    // Check patches for Yellow 0.8.15
-    public function checkYellow0815() {
-        $patch = false;
-        if (is_dir("system/settings/")) {
-            $fileNameSource = "system/settings/system.ini";
-            $fileNameDestination = "system/extensions/yellow-system.ini";
-            if (is_file($fileNameSource)) {
-                $fileData = $fileDataNew = $this->yellow->toolbox->readFile($fileNameSource);
-                $fileDataNew = str_replace("language.ini", "yellow-language.ini", $fileDataNew);
-                $fileDataNew = str_replace("user.ini", "yellow-user.ini", $fileDataNew);
-                if (!$this->yellow->toolbox->writeFile($fileNameDestination, $fileDataNew)) {
-                    $this->yellow->toolbox->log("error", "Can't write file '$fileNameDestination'!");
-                }
-            }
-            $fileNameSource = "system/settings/language.ini";
-            $fileNameDestination = "system/extensions/yellow-language.ini";
-            if (is_file($fileNameSource) && !$this->yellow->toolbox->copyFile($fileNameSource, $fileNameDestination)) {
-                $this->yellow->toolbox->log("error", "Can't write file '$fileNameDestination'!");
-            }
-            $fileNameSource = "system/settings/user.ini";
-            $fileNameDestination = "system/extensions/yellow-user.ini";
-            if (is_file($fileNameSource) && !$this->yellow->toolbox->copyFile($fileNameSource, $fileNameDestination)) {
-                $this->yellow->toolbox->log("error", "Can't write file '$fileNameDestination'!");
-            }
-            if (!$this->yellow->toolbox->deleteDirectory("system/settings/", $this->yellow->system->get("coreTrashDirectory"))) {
-                $this->yellow->toolbox->log("error", "Can't delete directory 'system/settings/'!");
-            }
-            $this->yellow->system->load("system/extensions/yellow-system.ini");
-            $this->yellow->system->set("coreSystemFile", "yellow-system.ini");
-            $this->yellow->system->set("coreContentDirectory", "content/");
-            $this->yellow->system->set("coreMediaDirectory", $this->yellow->lookup->findMediaDirectory("coreMediaLocation"));
-            $this->yellow->system->set("coreSystemDirectory", "system/");
-            $this->yellow->system->set("coreCacheDirectory", "system/cache/");
-            $this->yellow->system->set("coreExtensionDirectory", "system/extensions/");
-            $this->yellow->system->set("coreLayoutDirectory", "system/layouts/");
-            $this->yellow->system->set("coreThemeDirectory", "system/themes/");
-            $this->yellow->system->set("coreTrashDirectory", "system/trash/");
-            list($pathInstall, $pathRoot, $pathHome) = $this->yellow->lookup->findFileSystemInformation();
-            $this->yellow->system->set("coreServerInstallDirectory", $pathInstall);
-            $this->yellow->system->set("coreServerRootDirectory", $pathRoot);
-            $this->yellow->system->set("coreServerHomeDirectory", $pathHome);
-            date_default_timezone_set($this->yellow->system->get("coreServerTimezone"));
-            $this->yellow->language->load("system/extensions/yellow-language.ini");
-            $this->yellow->user->load("system/extensions/yellow-user.ini");
-            $patch = true;
-        }
-        $path = $this->yellow->system->get("coreLayoutDirectory");
-        foreach ($this->yellow->toolbox->getDirectoryEntriesRecursive($path, "/^.*\.html$/", true, false) as $entry) {
-            $key = str_replace("pages", "", $this->yellow->lookup->normaliseName(basename($entry), true, true));
-            $fileData = $fileDataNew = $this->yellow->toolbox->readFile($entry);
-            $fileDataNew = str_replace("text->getHtml(", "language->getTextHtml(", $fileDataNew);
-            $fileDataNew = str_replace("yellow->page->getPages()", "yellow->page->getPages(\"$key\")", $fileDataNew);
-            $fileDataNew = str_replace("\$page = \$this->yellow->content->shared(\"header\")", "\$page = null", $fileDataNew);
-            $fileDataNew = str_replace("\$page = \$this->yellow->content->shared(\"footer\")", "\$page = null", $fileDataNew);
-            $fileDataNew = str_replace("\$page = \$this->yellow->content->shared(\"sidebar\")", "\$page = null", $fileDataNew);
-            $fileDataNew = str_replace("\$this->yellow->content->shared(\"sidebar\")", "\$this->yellow->page->isPage(\"sidebar\")", $fileDataNew);
-            $fileDataNew = str_replace("php if (\$page = null)", "php /* Remove this line */ if (\$page = null)", $fileDataNew);
-            if ($fileData!=$fileDataNew && !$this->yellow->toolbox->writeFile($entry, $fileDataNew)) {
-                $this->yellow->toolbox->log("error", "Can't write file '$entry'!");
-            }
-            if ($fileData!=$fileDataNew) $patch = true;
-        }
-        if ($patch) $this->yellow->toolbox->log("info", "Apply patches for Yellow 0.8.15");
-    }
-        
-    // Check patches for Yellow 0.8.16
-    public function checkYellow0816() {
-        $patch = false;
-        $fileName = $this->yellow->system->get("coreExtensionDirectory").$this->yellow->system->get("coreSystemFile");
-        if ($this->yellow->system->isExisting("coreServerTimezone")) {
-            date_default_timezone_set($this->yellow->system->get("coreServerTimezone"));
-            $coreTimezone = $this->yellow->system->get("coreServerTimezone");
-            if (!$this->yellow->system->save($fileName, array("coreTimezone" => $coreTimezone))) {
-                $this->yellow->toolbox->log("error", "Can't write file '$fileName'!");
-            }
-            $patch = true;
-        }
-        if ($this->yellow->system->isExisting("updateNotification")) {
-            $updateEventPending = $this->yellow->system->get("updateNotification");
-            $settings = array("updateCurrentRelease" => "0.8.16", "updateEventPending" => $updateEventPending);
-            if (!$this->yellow->system->save($fileName, $settings)) {
-                $this->yellow->toolbox->log("error", "Can't write file '$fileName'!");
-            }
-            $patch = true;
-        }
-        if ($patch) $this->yellow->toolbox->log("info", "Apply patches for Yellow 0.8.16");
-    }
-
-    // Check patches for Yellow 0.8.17
-    public function checkYellow0817() {
-        $patch = false;
-        $fileName = $this->yellow->system->get("coreExtensionDirectory").$this->yellow->system->get("coreSystemFile");
-        if ($this->yellow->system->get("galleryStyle")=="photoswipe") {
-            if (!$this->yellow->system->save($fileName, array("galleryStyle" => "zoom"))) {
-                $this->yellow->toolbox->log("error", "Can't write file '$fileName'!");
-            }
-            $patch = true;
-        }
-        if ($this->yellow->system->get("sliderStyle")=="flickity") {
-            if (!$this->yellow->system->save($fileName, array("sliderStyle" => "loop"))) {
-                $this->yellow->toolbox->log("error", "Can't write file '$fileName'!");
-            }
-            $patch = true;
-        }
-        if ($this->yellow->system->isExisting("blogLocation")) {
-            $blogStartLocation = $this->yellow->system->get("blogLocation");
-            if (!$this->yellow->system->save($fileName, array("blogStartLocation" => $blogStartLocation))) {
-                $this->yellow->toolbox->log("error", "Can't write file '$fileName'!");
-            }
-            $patch = true;
-        }
-        if ($this->yellow->system->isExisting("wikiLocation")) {
-            $wikiStartLocation = $this->yellow->system->get("wikiLocation");
-            if (!$this->yellow->system->save($fileName, array("wikiStartLocation" => $wikiStartLocation))) {
-                $this->yellow->toolbox->log("error", "Can't write file '$fileName'!");
-            }
-            $patch = true;
-        }
-        if ($patch) $this->yellow->toolbox->log("info", "Apply patches for Yellow 0.8.17");
-    }
-
-    // Check patches for Yellow 0.8.18
-    public function checkYellow0818() {
-        $patch = false;
-        if ($this->yellow->system->isExisting("blogPagesMax") || $this->yellow->system->isExisting("wikiPagesMax")) {
-            $path = $this->yellow->system->get("coreContentDirectory");
-            foreach ($this->yellow->toolbox->getDirectoryEntriesRecursive($path, "/^.*\.(md|txt)$/", true, false) as $entry) {
-                $fileData = $fileDataNew = $this->yellow->toolbox->readFile($entry);
-                $fileDataNew = str_replace("[blogarchive", "[blogmonths", $fileDataNew);
-                $fileDataNew = preg_replace("/Layout: blogpages/i", "Layout: blog-start", $fileDataNew);
-                $fileDataNew = preg_replace("/Layout: wikipages/i", "Layout: wiki-start", $fileDataNew);
-                if ($fileData!=$fileDataNew && !$this->yellow->toolbox->writeFile($entry, $fileDataNew)) {
-                    $this->yellow->toolbox->log("error", "Can't write file '$entry'!");
-                }
-                if ($fileData!=$fileDataNew) $patch = true;
-            }
-            $path = $this->yellow->system->get("coreLayoutDirectory");
-            foreach ($this->yellow->toolbox->getDirectoryEntriesRecursive($path, "/^.*\.html$/", true, false) as $entry) {
-                $fileData = $fileDataNew = $this->yellow->toolbox->readFile($entry);
-                $fileDataNew = str_replace("yellow->page->getPage(\"blog\")", "yellow->page->getPage(\"blogStart\")", $fileDataNew);
-                $fileDataNew = str_replace("yellow->page->getPage(\"wiki\")", "yellow->page->getPage(\"wikiStart\")", $fileDataNew);
-                if ($fileData!=$fileDataNew && !$this->yellow->toolbox->writeFile($entry, $fileDataNew)) {
-                    $this->yellow->toolbox->log("error", "Can't write file '$entry'!");
-                }
-                if ($fileData!=$fileDataNew) $patch = true;
-            }
-        }
-        if ($patch) $this->yellow->toolbox->log("info", "Apply patches for Yellow 0.8.18");
-    }
-
-    // Check patches for Yellow 0.8.19
-    public function checkYellow0819() {
-        $patch = false;
-        $fileNameSource = $this->yellow->system->get("coreExtensionDirectory")."yellow.log";
-        $fileNameDestination = $this->yellow->system->get("coreExtensionDirectory").$this->yellow->system->get("coreWebsiteFile");
-        if (is_file($fileNameSource) && $this->yellow->system->get("coreWebsiteFile")!="none") {
-            $fileData = $this->yellow->toolbox->readFile($fileNameSource);
-            $fileDataNew = $this->yellow->toolbox->readFile($fileNameDestination);
-            if (!$this->yellow->toolbox->deleteFile($fileNameSource, $this->yellow->system->get("coreTrashDirectory"))) {
-                $this->yellow->toolbox->log("error", "Can't delete file '$fileNameSource'!");
-            } elseif (!$this->yellow->toolbox->writeFile($fileNameDestination, $fileData.$fileDataNew)) {
-                $this->yellow->toolbox->log("error", "Can't write file '$fileNameDestination'!");
-            }
-            $patch = true;
-        }
-        if ($patch) $this->yellow->toolbox->log("info", "Apply patches for Yellow 0.8.19");
-    }
-    
-    // Check patches for Yellow 0.8.20
-    public function checkYellow0820() {
-        $patch = false;
-        if ($this->yellow->system->isExisting("galleryStyle") || $this->yellow->system->isExisting("sliderStyle")) {
-            $path = $this->yellow->system->get("coreContentDirectory");
-            foreach ($this->yellow->toolbox->getDirectoryEntriesRecursive($path, "/^.*\.(md|txt)$/", true, false) as $entry) {
-                $fileData = $fileDataNew = $this->yellow->toolbox->readFile($entry);
-                $fileDataNew = preg_replace("/\[gallery\s+(\S+)\s+(zoom|simple)/i", "[gallery $1 name $2", $fileDataNew);
-                $fileDataNew = preg_replace("/\[gallery\s+(\S+)\s+(\-)\s+([\d\.\%]+)/i", "[gallery $1 name zoom $3", $fileDataNew);
-                $fileDataNew = preg_replace("/\[slider\s+(\S+)\s+(loop|fade|slide)/i", "[slider $1 name $2", $fileDataNew);
-                $fileDataNew = preg_replace("/\[slider\s+(\S+)\s+(\-)\s+([\d\.\%]+)/i", "[slider $1 name loop $3", $fileDataNew);
-                if ($fileData!=$fileDataNew && !$this->yellow->toolbox->writeFile($entry, $fileDataNew)) {
-                    $this->yellow->toolbox->log("error", "Can't write file '$entry'!");
-                }
-                if ($fileData!=$fileDataNew) $patch = true;
-            }
-        }
-        if ($patch) $this->yellow->toolbox->log("info", "Apply patches for Yellow 0.8.20");
-    }
-    
-    // Check patches for Yellow 0.8.21
-    public function checkYellow0821() {
-        $patch = false;
-        $fileName = $this->yellow->system->get("coreExtensionDirectory").$this->yellow->system->get("coreSystemFile");
-        if ($this->yellow->system->isExisting("coreStaticUrl")) {
-            $commandStaticUrl = $this->yellow->system->get("coreStaticUrl");
-            if (!$this->yellow->system->save($fileName, array("commandStaticUrl" => $commandStaticUrl))) {
-                $this->yellow->toolbox->log("error", "Can't write file '$fileName'!");
-            }
-            $patch = true;
-        }
-        if ($this->yellow->system->isExisting("blogEntriesMax")) {
-            $path = $this->yellow->system->get("coreContentDirectory");
-            foreach ($this->yellow->toolbox->getDirectoryEntriesRecursive($path, "/^.*\.(md|txt)$/", true, false) as $entry) {
-                $fileData = $fileDataNew = $this->yellow->toolbox->readFile($entry);
-                $fileDataNew = str_replace("[blogchanges", "[blogpages", $fileDataNew);
-                if ($fileData!=$fileDataNew && !$this->yellow->toolbox->writeFile($entry, $fileDataNew)) {
-                    $this->yellow->toolbox->log("error", "Can't write file '$entry'!");
-                }
-                if ($fileData!=$fileDataNew) $patch = true;
-            }
-        }
-        $path = $this->yellow->system->get("coreLayoutDirectory");
-        foreach ($this->yellow->toolbox->getDirectoryEntriesRecursive($path, "/^.*\.html$/", true, false) as $entry) {
-            $fileData = $fileDataNew = $this->yellow->toolbox->readFile($entry);
-            $fileDataNew = str_replace("yellow->toolbox->normaliseArguments(", "yellow->lookup->normaliseArguments(", $fileDataNew);
-            if ($fileData!=$fileDataNew && !$this->yellow->toolbox->writeFile($entry, $fileDataNew)) {
-                $this->yellow->toolbox->log("error", "Can't write file '$entry'!");
-            }
-            if ($fileData!=$fileDataNew) $patch = true;
-        }
-        if ($patch) $this->yellow->toolbox->log("info", "Apply patches for Yellow 0.8.21");
-    }
-    
-    // Check patches for Yellow 0.8.22
-    public function checkYellow0822() {
-        $patch = false;
-        $path = $this->yellow->system->get("coreLayoutDirectory");
-        foreach ($this->yellow->toolbox->getDirectoryEntriesRecursive($path, "/^.*\.html$/", true, false) as $entry) {
-            $fileData = $fileDataNew = $this->yellow->toolbox->readFile($entry);
-            $fileDataNew = preg_replace("/getPage\((\"\w+\")\)->getContent\(/", "getPage($1)->getContentHtml(", $fileDataNew);
-            $fileDataNew = str_replace("yellow->page->getContent(", "yellow->page->getContentHtml(", $fileDataNew);
-            $fileDataNew = str_replace("yellow->page->getExtra(", "yellow->page->getExtraHtml(", $fileDataNew);
-            if ($fileData!=$fileDataNew && !$this->yellow->toolbox->writeFile($entry, $fileDataNew)) {
-                $this->yellow->toolbox->log("error", "Can't write file '$entry'!");
-            }
-            if ($fileData!=$fileDataNew) $patch = true;
-        }
-        if ($patch) $this->yellow->toolbox->log("info", "Apply patches for Yellow 0.8.22");
     }
 
     // Check patches for Yellow 0.9
@@ -354,5 +108,11 @@ class YellowUpdatePatch {
             $patch = true;
         }
         if ($patch) $this->yellow->toolbox->log("info", "Apply patches for Yellow 0.9");
+    }
+    
+    // Check patches for Yellow 1.0
+    public function checkYellow10() {
+        $patch = false;
+        if ($patch) $this->yellow->toolbox->log("info", "Apply patches for Yellow 1.0");
     }
 }

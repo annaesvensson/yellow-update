@@ -1,4 +1,4 @@
-# Update 1.0.8
+# Update 1.0.9
 
 Install and update extensions. Extension for Yellow. Developed by Anna Svensson.
 

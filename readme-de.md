@@ -1,4 +1,4 @@
-# Update 1.0.8
+# Update 1.0.9
 
 Erweiterungen installieren und aktualisieren. Erweiterung für Yellow. Entwickelt von Anna Svensson.
 
