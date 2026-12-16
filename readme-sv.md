@@ -1,6 +1,6 @@
 # Update 1.0.9
 
-Installera och uppdatera tillägg. Tillägg för Yellow. Utvecklad av Anna Svensson.
+Installera, uppdatera och avinstallera tillägg. Tillägg för Yellow. Utvecklad av Anna Svensson.
 
 <p align="center"><img src="screenshot.png" alt="Skärmdump" /></p>
 

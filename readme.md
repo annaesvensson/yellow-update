@@ -1,6 +1,6 @@
 # Update 1.0.9
 
-Install and update extensions. Extension for Yellow. Developed by Anna Svensson.
+Install, update and uninstall extensions. Extension for Yellow. Developed by Anna Svensson.
 
 <p align="center"><img src="screenshot.png" alt="Screenshot" /></p>
 
